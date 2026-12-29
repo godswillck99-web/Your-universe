@@ -1,0 +1,106 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, sans-serif;
+  color: #ffffff;
+  background: #050505;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #050505;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #d4af37;
+  color: #000000;
+}
+
+
+/* GOLD SHINE SWEEP */
+
+@keyframes goldShine {
+  0% {
+    transform: translateX(-180%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.7;
+  }
+
+  35% {
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateX(350%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(350%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.gold-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.04),
+    rgba(255, 235, 160, 0.3),
+    rgba(212, 175, 55, 0.08),
+    transparent
+  );
+  animation: goldShine 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.gold-shine-1 {
+  animation-delay: 0s;
+}
+
+.gold-shine-2 {
+  animation-delay: 1.5s;
+}
+
+.gold-shine-3 {
+  animation-delay: 3s;
+}
+
+.gold-shine-4 {
+  animation-delay: 4.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shine {
+    animation: none;
+    display: none;
+  }
+}
