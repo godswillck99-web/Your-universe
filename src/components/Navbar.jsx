@@ -16,7 +16,7 @@ function hasPublicData(answers) {
 }
 
 function Navbar() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut, isAuthenticated } = useAuth();
 
   const [authOpen, setAuthOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -69,10 +69,19 @@ function Navbar() {
     };
   }, [user?.id]);
 
+  // Close the account menu when the user signs out.
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setAccountOpen(false);
+    }
+  }, [isAuthenticated]);
+
   const handleSignOut = async () => {
     const { error } = await signOut();
 
-    if (error) console.error("Sign out failed:", error);
+    if (error) {
+      console.error("Sign out failed:", error);
+    }
 
     setAccountOpen(false);
   };
@@ -164,12 +173,13 @@ function Navbar() {
                   className="block h-9 w-16 animate-pulse bg-white/5 sm:w-20"
                   aria-label="Loading account"
                 />
-              ) : user ? (
+              ) : isAuthenticated ? (
                 <button
                   type="button"
                   onClick={() => setAccountOpen((current) => !current)}
                   className="flex items-center gap-2 border border-white/15 px-2 py-2 text-xs text-white/80 transition hover:border-[var(--accent-color)]/60 sm:px-3"
                   aria-expanded={accountOpen}
+                  aria-label="Open account menu"
                 >
                   <UserRound
                     size={15}
@@ -177,7 +187,7 @@ function Navbar() {
                   />
 
                   <span className="hidden max-w-32 truncate sm:inline">
-                    {user.email}
+                    {user?.email}
                   </span>
                 </button>
               ) : (
@@ -190,10 +200,10 @@ function Navbar() {
                 </button>
               )}
 
-              {accountOpen && user && (
+              {accountOpen && isAuthenticated && (
                 <div className="absolute right-0 top-full mt-3 w-52 border border-white/10 bg-[#090909] p-2 shadow-xl">
                   <p className="truncate px-3 py-2 text-[10px] text-white/45">
-                    {user.email}
+                    {user?.email}
                   </p>
 
                   <button
