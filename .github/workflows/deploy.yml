@@ -36,8 +36,8 @@ jobs:
       - name: Build Vite application
         run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: https://zahpypcgzsymmwasxtxz.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_O0k29kcBg6IQPtETCdAnkA_NHudhK4H
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
