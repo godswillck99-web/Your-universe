@@ -30,7 +30,7 @@ function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename="/Your-universe">
           <AnimatePresence mode="wait">
             {isLoading ? (
               <Preloader key="preloader" />
@@ -45,7 +45,6 @@ function App() {
                   <Route path="/countdown" element={<Countdown />} />
                   <Route path="/time-capsule" element={<TimeCapsule />} />
 
-                  {/* COSMIC COMMUNITY */}
                   <Route path="/community" element={<Community />} />
                   <Route path="/community/:id" element={<PublicProfile />} />
                 </Routes>
