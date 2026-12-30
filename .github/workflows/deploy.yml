@@ -34,10 +34,13 @@ jobs:
         run: npm ci
 
       - name: Build Vite application
-        run: npm run build
+        run: |
+          test -n "$VITE_SUPABASE_URL" || (echo "Missing Supabase URL" && exit 1)
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || (echo "Missing Supabase publishable key" && exit 1)
+          npm run build
         env:
-          VITE_SUPABASE_URL: https://zahpypcgzsymmwasxtxz.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_O0k29kcBg6IQPtETCdAnkA_NHudhK4H
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
