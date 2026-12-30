@@ -30,7 +30,7 @@ function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter basename="/Your-universe">
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <AnimatePresence mode="wait">
             {isLoading ? (
               <Preloader key="preloader" />
